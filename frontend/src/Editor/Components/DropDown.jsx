@@ -42,18 +42,8 @@ export const DropDown = function DropDown({ id, width, height, component, onComp
                     search={true}
                     onChange={(value) => { onComponentOptionChanged(component, 'value', value)}}
                     filterOptions={fuzzySearch}
-                    placeholder="Select a data source" 
+                    placeholder="Select.." 
                 />
-                {/* <select 
-                    onChange={(e) => { e.stopPropagation(); onComponentOptionChanged(component, 'value', e.target.value)}}
-                    placeholder="Select a value"
-                    class="form-select"
-                    defaultValue="interview_scheduled"
-                >
-                    {parsed_values.map((value, index) =>  
-                        <option value={value} selected={currentValue === value}>{parsed_display_values[index]}</option> 
-                    )}
-                </select> */}
             </div>
         </div>
     );
