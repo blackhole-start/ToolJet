@@ -71,6 +71,7 @@ export const Container = ({
     () => ({
       accept: ItemTypes.BOX,
       drop(item, monitor) {
+
         let componentData = {};
         let componentMeta = {};
         let id = item.id;
@@ -162,24 +163,40 @@ export const Container = ({
 
   return (
     <div ref={drop} style={styles} className={`real-canvas ${isDragging || isResizing ? ' show-grid' : ''}`}>
-      {Object.keys(boxes).map((key) => (
-        <DraggableBox
-          onComponentClick={onComponentClick}
-          onEvent={onEvent}
-          onComponentOptionChanged={onComponentOptionChanged}
-          onComponentOptionsChanged={onComponentOptionsChanged}
-          key={key}
-          currentState={currentState}
-          onResizeStop={onResizeStop}
-          paramUpdated={paramUpdated}
-          id={key}
-          {...boxes[key]}
-          mode={mode}
-          resizingStatusChanged={(status) => setIsResizing(status)}
-          inCanvas={true}
-          zoomLevel={zoomLevel}
-        />
-      ))}
+      {Object.keys(boxes).map((key) => {
+        if(!boxes[key].parent) {
+          return <DraggableBox
+            onComponentClick={onComponentClick}
+            onEvent={onEvent}
+            onComponentOptionChanged={onComponentOptionChanged}
+            onComponentOptionsChanged={onComponentOptionsChanged}
+            key={key}
+            currentState={currentState}
+            onResizeStop={onResizeStop}
+            paramUpdated={paramUpdated}
+            id={key}
+            {...boxes[key]}
+            mode={mode}
+            resizingStatusChanged={(status) => setIsResizing(status)}
+            inCanvas={true}
+            zoomLevel={zoomLevel}
+            containerProps={{
+              mode,
+              snapToGrid,
+              onComponentClick,
+              onEvent,
+              appDefinition,
+              appDefinitionChanged,
+              currentState,
+              onComponentOptionChanged,
+              onComponentOptionsChanged,
+              appLoading,
+              zoomLevel
+            }}
+          />
+        }
+        }
+      )}
 
       {Object.keys(boxes).length === 0 && !appLoading && !isDragging && (
         <div className="mx-auto mt-5 w-50 p-5 bg-light no-components-box">

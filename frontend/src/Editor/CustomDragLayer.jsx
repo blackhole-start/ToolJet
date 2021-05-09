@@ -69,9 +69,11 @@ export const CustomDragLayer = () => {
         return null;
     }
   }
-  if (!isDragging) {
+
+  if (!isDragging || !item || item.parent) {
     return null;
   }
+
   return (
     <div style={layerStyles}>
       <div style={getItemStyles(delta, item, initialOffset, currentOffset)}>
