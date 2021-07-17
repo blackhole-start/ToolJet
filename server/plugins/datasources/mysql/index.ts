@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { QueryResult } from 'src/modules/data_sources/query_result.type';
 import { QueryService } from 'src/modules/data_sources/query_service.interface';
-import { Knex, knex } from 'knex'
+import { Knex, knex } from 'knex';
 
 @Injectable()
 export default class MysqlQueryService implements QueryService {
