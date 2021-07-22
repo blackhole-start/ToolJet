@@ -1,4 +1,4 @@
-import { MigrationInterface, QueryRunner, Table, TableIndex } from "typeorm";
+import { MigrationInterface, QueryRunner, Table, TableForeignKey, TableIndex } from "typeorm";
 
 export class CreateUsers1625814801417 implements MigrationInterface {
 
@@ -45,6 +45,11 @@ export class CreateUsers1625814801417 implements MigrationInterface {
           isNullable: true
         },
         {
+          name: "organization_id",
+          type: "uuid",
+          isNullable: true
+        },
+        {
           name: "created_at",
           type: "timestamp",
           isNullable: true,
@@ -58,6 +63,13 @@ export class CreateUsers1625814801417 implements MigrationInterface {
         }
       ]
     }), true)
+
+    await queryRunner.createForeignKey("users", new TableForeignKey({
+      columnNames: ["organization_id"],
+      referencedColumnNames: ["id"],
+      referencedTableName: "organizations",
+      onDelete: "CASCADE"
+    }));
   }
 
   public async down(queryRunner: QueryRunner): Promise<void> {
